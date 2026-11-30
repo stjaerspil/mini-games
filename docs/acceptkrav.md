@@ -56,3 +56,14 @@
 6. Seks stjerner vinder: pindsvinet hopper, og man kan spille igen.
 7. Hylde og bunker kan bruges med tastatur. Ingen ord på skærmen, kun billeder og tal.
 8. Virker uden login og når portalen er nede. Telefon og iPad: ingen vandret scroll, alle knapper mindst 48 px.
+
+## PR 6: Tavernaen, Saftbaren
+
+1. En gæst ved baren viser i en taleboble, hvilken farve saft den vil have. Der er fire flasker: rød, gul og blå saft og mælk.
+2. Barnet hælder to gange i glasset, og farverne blandes: rød og gul giver orange, gul og blå giver grøn, rød og blå giver lilla, rød og mælk giver lyserød, blå og mælk giver lyseblå. Et tryk på glasset tømmer det.
+3. Fluebenet rækker glasset frem. Rigtig farve: gæsten smiler, der kommer en stjerne og et brænde på bålet, og næste gæst kommer af sig selv.
+4. En omgang er otte gæster: først to rene farver, så seks blandinger, hvor alle fem blandinger er med. Samme farve kommer ikke to gange i træk, og der kommer en ny gæst hver gang.
+5. Forkert glas koster ikke noget: gæsten ryster på hovedet, og glasset bliver stående, så man kan tømme det og prøve igen. Efter to forkerte forsøg lyser de flasker, der skal bruges.
+6. Otte stjerner tænder bålet, og man kan spille igen. Klaveret spiller Mester Jakob, en tone pr. tryk, når som helst.
+7. Flasker, glas og klaver kan bruges med tastatur. Ingen ord på skærmen, kun farver og billeder.
+8. Virker uden login og når portalen er nede. Telefon og iPad: ingen vandret scroll, alle knapper mindst 48 px.
