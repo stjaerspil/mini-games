@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installér (kun til tests; spillene har intet byggetrin)
+        run: npm ci
+
+      - name: Licenstjek (kun gratis/open source)
+        run: |
+          node tools/licenstjek.mjs --self-test
+          node tools/licenstjek.mjs
+
+      - name: Installér Chromium til browsertests
+        run: npx playwright install --with-deps chromium
+
+      - name: Test (regler og browser i telefon- og iPad-størrelse)
+        run: npm test
+        env:
+          SCREENSHOT_DIR: ${{ github.workspace }}/screenshots
+
+      - name: Gem skærmbilleder fra browsertests
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots
+          if-no-files-found: ignore
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Byg og afprøv containeren for hvert spil
+        run: |
+          set -euo pipefail
+          for file in */Dockerfile; do
+            game=$(dirname "$file")
+            docker build -q -f "$file" -t "stjaerspil-$game:ci" .
+            id=$(docker run -d -p 8080:8080 "stjaerspil-$game:ci")
+            for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/health >/dev/null 2>&1 && break; sleep 0.5; done
+            curl -fsS http://127.0.0.1:8080/ | grep -q "<title>"
+            curl -fsS http://127.0.0.1:8080/shared/stjaer-ui.js >/dev/null
+            test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/Dockerfile)" = 404
+            docker rm -f "$id" >/dev/null
+            echo "ok: $game"
+          done
