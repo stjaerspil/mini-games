@@ -1,5 +1,5 @@
 // Stjær Spillet: fælles lyde, lavet i browseren (Web Audio). Ingen lydfiler, så intet at hente og ingen licenser.
-//   StjaerLyd.klokke(392);  StjaerLyd.rigtigt();  StjaerLyd.forkert();  StjaerLyd.tryk();
+//   StjaerLyd.klokke(392);  StjaerLyd.rigtigt();  StjaerLyd.forkert();  StjaerLyd.tryk();  StjaerLyd.plop();
 //   StjaerLyd.sluk(true/false);  StjaerLyd.erSlukket();
 (function (global) {
   "use strict";
@@ -38,6 +38,14 @@
 
   global.StjaerLyd = {
     klokke: klokke,
+    plop: function () {
+      var c = audio();
+      if (!c || muted) return;
+      var o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
+      o.type = "sine"; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(140, t + 0.18);
+      g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.25);
+    },
     tryk: function () { tone(660, 0, 0.08, "triangle", 0.15); },
     rigtigt: function () { tone(784, 0, 0.14, "triangle", 0.2); tone(1047, 0.11, 0.22, "triangle", 0.2); },
     forkert: function () { tone(220, 0, 0.22, "triangle", 0.2); tone(185, 0.16, 0.32, "triangle", 0.2); },

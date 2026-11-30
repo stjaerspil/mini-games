@@ -1,0 +1,38 @@
+/* Fiskeren. Hører sammen med scene.js og game.js. Scenen fylder hele skærmen; bjælkerne ligger ovenpå. */
+body.soeen { background: #3594c2; }
+.soeen .sj-top { position: absolute; top: 0; left: 0; right: 0; }
+.soeen .sj-bottom { position: absolute; bottom: 0; left: 0; right: 0; pointer-events: none; }
+.soeen .sj-bottom > * { pointer-events: auto; }
+.stage { flex: 1 1 auto; min-height: 0; display: flex; }
+#scene { flex: 1; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+
+.bin { cursor: pointer; outline: none; }
+.bin:focus-visible .hit { opacity: .4; }
+.bin-in { transform-box: fill-box; transform-origin: 50% 100%; }
+body[data-phase="sort"] .bin-in { animation: s-pick .7s ease-in-out infinite; }
+.bin.no .bin-in { animation: s-no .4s linear; }
+.bin.yes .bin-in { animation: s-yes .4s ease-out; }
+@keyframes s-pick { 50% { transform: scale(1.12); } }
+@keyframes s-no { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-9px); } 75% { transform: translateX(9px); } }
+@keyframes s-yes { 40% { transform: scale(1.2, .85); } }
+
+.pip { fill: #fff; opacity: .45; }
+.pip.on { fill: #ff8c42; opacity: 1; }
+.lily .bloom { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; transform: scale(.2); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), opacity .2s; }
+.lily.on .bloom { opacity: 1; transform: scale(1); }
+
+.boat-in { transform-box: fill-box; transform-origin: 50% 100%; animation: s-bob 2.8s ease-in-out infinite; }
+@keyframes s-bob { 50% { transform: translateY(4px) rotate(-1.5deg); } }
+body[data-phase="win"] .boat-in { animation: s-jump .6s ease-in-out infinite; }
+@keyframes s-jump { 50% { transform: translateY(-26px) rotate(4deg); } }
+.weed { transform-box: fill-box; transform-origin: 50% 100%; animation: s-weed 4s ease-in-out infinite; }
+@keyframes s-weed { 50% { transform: skewX(7deg); } }
+.bubble { animation: s-bubble 6s linear infinite; }
+@keyframes s-bubble { to { transform: translateY(-140px); opacity: 0; } }
+body[data-phase="idle"] #hook, body[data-phase="idle"] #line { opacity: .5; }
+
+.turn { font-size: 2.6rem; min-width: 60px; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+    .boat-in, .weed, .bubble, body[data-phase="sort"] .bin-in { animation: none !important; }
+}
