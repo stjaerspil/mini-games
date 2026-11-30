@@ -20,7 +20,7 @@ let browser;
 export async function open(game, { size = SIZES[0], player = null, sdk = 'ok', query = '' } = {}) {
   browser ??= await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
   const { server, url } = await serve(game);
-  const context = await browser.newContext({ viewport: { width: size.width, height: size.height }, hasTouch: true });
+  const context = await browser.newContext({ viewport: { width: size.width, height: size.height }, hasTouch: true, reducedMotion: 'reduce' }); // uden animationer: den pulserende start-knap står ellers aldrig stille nok til et klik
   const page = await context.newPage();
   const problems = [];
   page.on('pageerror', e => problems.push(String(e)));
