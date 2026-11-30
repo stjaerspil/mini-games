@@ -6,7 +6,7 @@
   else (root.Soeen = root.Soeen || {}).logic = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var GOAL = 6, TRASH = 5, FISH_IN_WATER = 4, SURFACE = 400, REACH = 44, HOOK_SPEED = 620, REEL_SPEED = 700, MARGIN = 130;
+  var GOAL = 7, TRASH = 5, FISH_IN_WATER = 4, SURFACE = 400, REACH = 44, HOOK_SPEED = 620, REEL_SPEED = 700, MARGIN = 130;
   var FISH_TYPES = 3, TRASH_TYPES = 4;
 
   function create(rng) {

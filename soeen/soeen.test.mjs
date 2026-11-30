@@ -35,14 +35,14 @@ const pips = page => page.locator('.pip.on').count();
 const lilies = page => page.locator('.lily.on').count();
 
 for (const size of SIZES) {
-  test(`hele spillet kan gennemføres: seks fisk i spanden (${size.name})`, async () => {
+  test(`hele spillet kan gennemføres: syv fisk i spanden (${size.name})`, async () => {
     const t = await open('soeen', { size, player: BARN });
     try {
       assert.deepEqual(await layoutProblems(t.page), []);
       assert.equal(await t.page.locator('.item').count(), 9, 'fisk og affald ses allerede på startskærmen');
       await t.shot('start');
       await t.page.locator('#play').click();
-      for (let n = 1; n <= 6; n++) {
+      for (let n = 1; n <= 7; n++) {
         assert.equal(await land(t.page, 'fish'), 'fish');
         if (n === 2) { assert.deepEqual(await layoutProblems(t.page), []); await t.shot('vaelg-spand'); }
         await tap(t.page, 'fish');

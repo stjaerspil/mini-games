@@ -76,7 +76,7 @@ test('affald i skraldespanden tæller, og der kommer ikke nyt affald', () => {
     assert.equal(count(g, 'trash'), logic.TRASH - k);
   }
   assert.equal(g.state.fish, 0);
-  assert.equal(g.state.phase, 'fish', 'ren sø, men spillet fortsætter til seks fisk');
+  assert.equal(g.state.phase, 'fish', 'ren sø, men spillet fortsætter til syv fisk');
 });
 
 test('forkert spand: intet tælles, fangsten slipper fri og får et øjeblik i fred', () => {
@@ -93,7 +93,7 @@ test('forkert spand: intet tælles, fangsten slipper fri og får et øjeblik i f
   assert.ok(g.state.items.includes(bottle));
 });
 
-test('seks fisk vinder, og derefter sker der ikke mere', () => {
+test('syv fisk vinder, og derefter sker der ikke mere', () => {
   const g = logic.create(seeded(6));
   g.start();
   let r;

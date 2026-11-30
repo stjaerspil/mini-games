@@ -31,6 +31,6 @@
 3. Fisk i fiskespanden tæller på tælleren øverst, og en ny fisk svømmer ind, så der altid er fire i søen.
 4. Affald i skraldespanden får en åkande til at springe ud. Der er fem stykker affald, og der kommer ikke nyt.
 5. Forkert spand koster ikke noget: spanden ryster, og fangsten slipper fri og får et øjeblik i fred for krogen.
-6. Seks fisk vinder: anden hopper, og man kan spille igen. Ingen tid og ingen måde at tabe på.
+6. Syv fisk vinder: anden hopper, og man kan spille igen. Ingen tid og ingen måde at tabe på.
 7. Søen fylder hele skærmen: dybere på en telefon, bredere på en iPad. Drejes skærmen, fortsætter spillet med samme fangst.
 8. Virker uden login og når portalen er nede. Telefon og iPad: ingen vandret scroll, alle knapper mindst 48 px.
