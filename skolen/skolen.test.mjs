@@ -25,6 +25,9 @@ for (const size of SIZES) {
     try {
       assert.deepEqual(await layoutProblems(t.page), []);
       assert.equal(await t.page.locator('.apple').count(), 10);
+      // kurven hopper og ryster (10 %), så den skal have luft til kanten
+      const luft = await t.page.getByTestId('basket').evaluate(b => { const r = b.getBoundingClientRect(); return Math.min(r.left, innerWidth - r.right) / r.width; });
+      assert.ok(luft > 0.07, `kurven har for lidt luft til kanten: ${luft}`);
       await t.shot('start');
       await t.page.locator('#play').click();
       const kinds = [];

@@ -82,7 +82,7 @@
   /* ---------- æbletræ og kurv ---------- */
   var APPLE = [];
   (function () { for (var k = 0; k < 10; k++) APPLE.push({ x: 78 + (k % 5) * 106 + (k >= 5 ? 0 : 0), y: 800 + Math.floor(k / 5) * 108 }); })();
-  var BASKET = { x: 686, y: 930 };
+  var BASKET = { x: 672, y: 930 };
   function slot(n) { return { x: BASKET.x - 44 + (n % 3) * 44 + (Math.floor(n / 3) % 2) * 0, y: BASKET.y + 26 - Math.floor(n / 3) * 40 }; }
   function appleArt() {
     return '<rect class="hit" x="-52" y="-52" width="104" height="104" rx="26" fill="#fff" opacity="0"/>' +
