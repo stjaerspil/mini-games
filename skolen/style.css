@@ -1,0 +1,43 @@
+/* Regnehelten. Hører sammen med scene.js og game.js. Scenen fylder hele skærmen; bjælkerne ligger ovenpå. */
+body.skolen { background: #8ed15a; }
+.skolen .sj-top { position: absolute; top: 0; left: 0; right: 0; }
+.skolen .sj-bottom { position: absolute; bottom: 0; left: 0; right: 0; pointer-events: none; }
+.skolen .sj-bottom > * { pointer-events: auto; }
+.skolen #check span { transform: none; }
+.stage { flex: 1 1 auto; min-height: 0; display: flex; }
+#scene { flex: 1; width: 100%; height: 100%; display: block; overflow: visible; }
+
+.chalk { font: 800 100px ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif; fill: #fff; text-anchor: middle; }
+.chalk.ask { fill: #ffd23f; }
+.chalk.answer { fill: #9be28a; }
+.chalk.faint, .faint ~ .dot { opacity: .35; }
+.dot { fill: #ffd23f; }
+.dot.x { fill: none; stroke: #ffd23f; stroke-width: 4; opacity: .6; }
+.cross { stroke: #ff8f84; stroke-width: 6; stroke-linecap: round; fill: none; }
+.star { fill: #fff; opacity: .4; stroke: #1d3557; stroke-width: 0; }
+.star.on { fill: #ffd23f; opacity: 1; stroke: #c98a00; stroke-width: 3; }
+
+.apple { cursor: pointer; outline: none; transition: transform .28s cubic-bezier(.3, 1.3, .5, 1); }
+.apple:focus-visible .hit { opacity: .4; }
+.apple.in { pointer-events: none; }
+#basket { cursor: pointer; outline: none; }
+#basket:focus-visible .hit { opacity: .35; }
+.basket-in { transform-box: fill-box; transform-origin: 50% 100%; }
+#basket.no .basket-in { animation: r-no .4s linear; }
+#basket.yes .basket-in { animation: r-yes .45s ease-out; }
+@keyframes r-no { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+@keyframes r-yes { 40% { transform: scale(1.1, .9); } }
+.slot { fill: none; stroke: #fff; stroke-width: 4; stroke-dasharray: 7 6; opacity: .9; }
+.count { font: 800 44px ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif; fill: #1d3557; text-anchor: middle; }
+
+.owl-in { transform-box: fill-box; transform-origin: 50% 100%; animation: r-owl 3s ease-in-out infinite; }
+body[data-phase="solved"] .owl-in, body[data-phase="win"] .owl-in { animation: r-hop .5s ease-in-out infinite; }
+@keyframes r-owl { 50% { transform: rotate(-4deg); } }
+@keyframes r-hop { 50% { transform: translateY(-22px); } }
+.flag { transform-box: fill-box; transform-origin: 0 50%; animation: r-flag 2.4s ease-in-out infinite; }
+@keyframes r-flag { 50% { transform: skewY(6deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .owl-in, .flag { animation: none !important; }
+    .apple { transition: none; }
+}
