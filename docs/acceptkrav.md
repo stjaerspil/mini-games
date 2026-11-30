@@ -45,3 +45,14 @@
 6. Otte stjerner vinder: uglen hopper, og man kan spille igen.
 7. Æbler og kurv kan bruges med tastatur. Ingen ord på skærmen, kun tal.
 8. Virker uden login og når portalen er nede. Telefon og iPad: ingen vandret scroll, alle knapper mindst 48 px.
+
+## PR 5: Brugsen, Indkøbsturen
+
+1. Indkøbssedlen viser én linje pr. vare: et billede og et tal. Hylden har seks varer, også nogle der ikke står på sedlen.
+2. Barnet trykker varer fra hylden ned i vognen. Hver slags ligger i sin egen bunke med et tal, og et tryk på bunken lægger én tilbage. Hver vare giver en tone, der går ét trin op.
+3. Fluebenet går til kassen. Passer vognen med sedlen, bipper kassen, alle linjer får et flueben, der kommer en stjerne, og næste seddel kommer af sig selv.
+4. En omgang er seks sedler: dagligvarer, dagligvarer, pant (flasker og dåser i pantautomaten), dagligvarer og to gange bland selv-slik i slikposen. Antallet vokser fra 5 til 16 varer i alt, højst seks af samme vare.
+5. Forkert vogn koster ikke noget: de linjer og bunker, der ikke passer, ryster og bliver røde, og varerne bliver liggende, så man kan rette. Efter to forkerte forsøg viser sedlen løbende et flueben ud for de linjer, der passer.
+6. Seks stjerner vinder: pindsvinet hopper, og man kan spille igen.
+7. Hylde og bunker kan bruges med tastatur. Ingen ord på skærmen, kun billeder og tal.
+8. Virker uden login og når portalen er nede. Telefon og iPad: ingen vandret scroll, alle knapper mindst 48 px.
