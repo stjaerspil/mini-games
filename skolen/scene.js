@@ -2,7 +2,7 @@
    Skolen.scene(svg) tegner skolegården; Skolen.board(task, solved) giver tavlens indhold. */
 (function (global) {
   'use strict';
-  var W = 800, H = 1180, T = 40, C = 0.866, OX = 400, OY = 132;
+  var W = 800, H = 1400, T = 40, C = 0.866, OX = 400, OY = 132;
   var f = function (n) { return n.toFixed(1); };
   var hx = function (h) { return [1, 3, 5].map(function (k) { return parseInt(h.slice(k, k + 2), 16); }); };
   var toh = function (a) { return '#' + a.map(function (v) { return Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0'); }).join(''); };
@@ -55,17 +55,12 @@
   }
   var num = function (n, x, y, cls) { return '<text class="chalk ' + (cls || '') + '" x="' + x + '" y="' + y + '">' + n + '</text>'; };
   function board(task, solved) {
-    if (!task) return num('1 + 2', BX + BW / 2, BY + 150, 'faint') + dots(3, 0, BX + BW / 2, BY + 235, 17);
-    var s = '', mid = BY + 118, low = BY + 232, ans = solved ? task.answer : '?', cls = solved ? 'answer' : 'ask';
-    if (task.kind === 'count') {
-      s += dots(task.a, 0, BX + 240, BY + BH / 2, 26) + num('=', BX + 500, mid + 82) + num(ans, BX + 610, mid + 82, cls);
-    } else if (task.kind === 'add') {
-      s += num(task.a, BX + 130, mid) + num('+', BX + 290, mid) + num(task.b, BX + 430, mid) + num('=', BX + 545, mid) + num(ans, BX + 635, mid, cls) +
-        dots(task.a, 0, BX + 130, low, 15) + dots(task.b, 0, BX + 430, low, 15);
-    } else {
-      s += num(task.a, BX + 130, mid) + num('−', BX + 290, mid) + num(task.b, BX + 430, mid) + num('=', BX + 545, mid) + num(ans, BX + 635, mid, cls) +
-        dots(task.a, task.b, BX + 280, low, 17);
-    }
+    if (!task) return num('7 + 3', BX + BW / 2, BY + 140, 'faint') + dots(10, 0, BX + BW / 2, BY + 235, 13);
+    var s = '', mid = BY + 112, low = BY + 236, ans = solved ? task.answer : '?', cls = solved ? 'answer' : 'ask';
+    var op = task.kind === 'add' ? '+' : '−';
+    s += num(task.a, BX + 110, mid) + num(op, BX + 235, mid) + num(task.b, BX + 360, mid) + num('=', BX + 480, mid) + num(ans, BX + 600, mid, cls);
+    if (task.kind === 'add') s += dots(task.a, 0, BX + 170, low, 13) + dots(task.b, 0, BX + 470, low, 13);
+    else s += dots(task.a, task.b, BX + 235, low, 13);
     return s;
   }
 
@@ -81,11 +76,11 @@
 
   /* ---------- æbletræ og kurv ---------- */
   var APPLE = [];
-  (function () { for (var k = 0; k < 10; k++) APPLE.push({ x: 78 + (k % 5) * 106 + (k >= 5 ? 0 : 0), y: 800 + Math.floor(k / 5) * 108 }); })();
-  var BASKET = { x: 672, y: 930 };
-  function slot(n) { return { x: BASKET.x - 44 + (n % 3) * 44 + (Math.floor(n / 3) % 2) * 0, y: BASKET.y + 26 - Math.floor(n / 3) * 40 }; }
+  (function () { for (var k = 0; k < 16; k++) APPLE.push({ x: 86 + (k % 4) * 108, y: 806 + Math.floor(k / 4) * 106 }); })();
+  var BASKET = { x: 652, y: 1080 };
+  function slot(n) { return { x: BASKET.x - 66 + (n % 4) * 44, y: BASKET.y + 26 - Math.floor(n / 4) * 40 }; }
   function appleArt() {
-    return '<rect class="hit" x="-52" y="-52" width="104" height="104" rx="26" fill="#fff" opacity="0"/>' +
+    return '<rect class="hit" x="-51" y="-51" width="102" height="102" rx="26" fill="#fff" opacity="0"/>' +
       '<path d="M0 -30 q4 -16 16 -18" stroke="#7a4b2a" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="-12" cy="-40" rx="12" ry="6" fill="#3fa34d" transform="rotate(-25 -12 -40)"/>' +
       '<path d="M0 -26 C-30 -44 -46 -8 -36 14 C-28 36 -10 40 0 32 C10 40 28 36 36 14 C46 -8 30 -44 0 -26Z" fill="#e63b2e"/>' +
       '<path d="M-24 -18 C-32 -8 -32 6 -26 14" stroke="#ff8f84" stroke-width="7" fill="none" stroke-linecap="round"/>';
@@ -114,20 +109,20 @@
     for (k = 0; k < goal; k++) s += '<polygon class="star" data-k="' + k + '" transform="translate(' + (BX + 40 + k * 52) + ',' + (BY - 54) + ')" points="0,-22 6.500,-8 22,-8 10,2 14,18 0,9 -14,18 -10,2 -22,-8 -6.500,-8"/>';
     s += '</g><g id="board" data-testid="board"></g>' + owl();
     // æbletræ: bred krone, så hvert æble kan rammes med en finger
-    s += '<ellipse cx="290" cy="1046" rx="230" ry="26" fill="#000" opacity=".12"/><rect x="262" y="930" width="56" height="116" fill="#7a4b2a"/><rect x="296" y="930" width="22" height="116" fill="#5a3a24"/>' +
-      '<rect x="14" y="730" width="556" height="250" rx="120" fill="#3fa34d"/><ellipse cx="170" cy="760" rx="130" ry="50" fill="#57b862"/><ellipse cx="450" cy="950" rx="110" ry="36" fill="#2e8b57"/>';
+    s += '<ellipse cx="248" cy="1290" rx="210" ry="26" fill="#000" opacity=".12"/><rect x="220" y="1160" width="56" height="130" fill="#7a4b2a"/><rect x="254" y="1160" width="22" height="130" fill="#5a3a24"/>' +
+      '<rect x="14" y="734" width="468" height="462" rx="130" fill="#3fa34d"/><ellipse cx="170" cy="770" rx="120" ry="44" fill="#57b862"/><ellipse cx="370" cy="1168" rx="100" ry="30" fill="#2e8b57"/>';
     // kurv
     s += '<g id="basket" data-testid="basket" tabindex="0" role="button" aria-label="Kurv: tag et æble op igen"><g class="basket-in">' +
-      '<rect class="hit" x="' + (BASKET.x - 96) + '" y="' + (BASKET.y - 150) + '" width="192" height="260" rx="24" fill="#fff" opacity="0"/>' +
+      '<rect class="hit" x="' + (BASKET.x - 96) + '" y="' + (BASKET.y - 190) + '" width="192" height="300" rx="24" fill="#fff" opacity="0"/>' +
       '<ellipse cx="' + BASKET.x + '" cy="' + (BASKET.y + 104) + '" rx="96" ry="14" fill="#000" opacity=".12"/>' +
       '<path d="M' + (BASKET.x - 70) + ' ' + (BASKET.y + 10) + ' Q' + BASKET.x + ' ' + (BASKET.y - 190) + ' ' + (BASKET.x + 70) + ' ' + (BASKET.y + 10) + '" fill="none" stroke="#a9785a" stroke-width="12"/>' +
       '<g id="slots"></g><g id="inbasket"></g>' +
       '<path d="M' + (BASKET.x - 92) + ' ' + (BASKET.y + 14) + ' H' + (BASKET.x + 92) + ' L' + (BASKET.x + 72) + ' ' + (BASKET.y + 100) + ' H' + (BASKET.x - 72) + 'Z" fill="#d9a35e"/>' +
       '<path d="M' + (BASKET.x - 86) + ' ' + (BASKET.y + 42) + ' H' + (BASKET.x + 86) + ' M' + (BASKET.x - 80) + ' ' + (BASKET.y + 70) + ' H' + (BASKET.x + 80) + '" stroke="#b9823f" stroke-width="7"/>' +
       '<rect x="' + (BASKET.x - 98) + '" y="' + (BASKET.y + 6) + '" width="196" height="16" rx="8" fill="#b9823f"/>' +
-      '<circle cx="' + (BASKET.x + 74) + '" cy="' + (BASKET.y - 120) + '" r="34" fill="#fff" stroke="#1d3557" stroke-width="5"/><text id="count" class="count" x="' + (BASKET.x + 74) + '" y="' + (BASKET.y - 104) + '">0</text></g></g>';
+      '<circle cx="' + (BASKET.x + 84) + '" cy="' + (BASKET.y - 176) + '" r="36" fill="#fff" stroke="#1d3557" stroke-width="5"/><text id="count" class="count" x="' + (BASKET.x + 84) + '" y="' + (BASKET.y - 160) + '">0</text></g></g>';
     s += '<g id="apples">';
-    for (k = 0; k < 10; k++) s += '<g class="apple" data-k="' + k + '" data-testid="apple-' + k + '" tabindex="0" role="button" aria-label="Æble">' + appleArt() + '</g>';
+    for (k = 0; k < APPLE.length; k++) s += '<g class="apple" data-k="' + k + '" data-testid="apple-' + k + '" tabindex="0" role="button" aria-label="Æble">' + appleArt() + '</g>';
     s += '</g>';
     svg.innerHTML = s;
   };

@@ -1,24 +1,25 @@
 /* Regnehelten: reglerne uden skærm og lyd, så de kan testes i Node.
    Tavlen viser en opgave, og barnet svarer ved at lægge det rigtige antal æbler i kurven.
-   Først tælle, så plus, så minus. Man kan ikke tabe: et forkert svar kan bare rettes,
+   Plus og minus på skift. Tallene starter ved 10 og vokser til 16 i den sidste opgave. Man kan ikke tabe: et forkert svar kan bare rettes,
    og efter HINT_AFTER forkerte svar på samme opgave vises det rigtige antal som pladser i kurven. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else (root.Skolen = root.Skolen || {}).logic = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var GOAL = 8, APPLES = 10, HINT_AFTER = 2;
-  var PLAN = ['count', 'count', 'add', 'add', 'add', 'sub', 'sub', 'sub'];
+  var GOAL = 8, APPLES = 16, HINT_AFTER = 2;
+  var PLAN = ['add', 'sub', 'add', 'sub', 'add', 'sub', 'add', 'sub'];
+  var TOP = [10, 10, 11, 12, 13, 14, 15, 16]; // det største tal i hver opgave
 
   function create(rng) {
     rng = rng || Math.random;
     var s = { phase: 'idle', index: 0, task: null, basket: 0, misses: 0, stars: 0 };
     function int(a, b) { return a + Math.floor(rng() * (b - a + 1)); }
     function make(kind) {
-      var a, b;
-      if (kind === 'count') { a = int(2, 7); return { kind: kind, a: a, b: 0, answer: a }; }
-      if (kind === 'add') { a = int(1, 8); b = int(1, Math.min(5, APPLES - a)); return { kind: kind, a: a, b: b, answer: a + b }; }
-      a = int(3, APPLES); b = int(1, Math.min(5, a - 1)); return { kind: kind, a: a, b: b, answer: a - b };
+      // det største tal (summen eller det, man trækker fra) er altid opgavens top, så sværhedsgraden stiger jævnt
+      var top = TOP[s.index], a, b;
+      if (kind === 'add') { a = int(3, top - 2); b = top - a; return { kind: kind, a: a, b: b, answer: top }; }
+      b = int(2, top - 2); return { kind: kind, a: top, b: b, answer: top - b };
     }
     function next() {
       var t, prev = s.task, tries = 0;
@@ -47,5 +48,5 @@
       next: function () { if (s.phase !== 'solved') return null; next(); return s.task; }
     };
   }
-  return { create: create, GOAL: GOAL, APPLES: APPLES, HINT_AFTER: HINT_AFTER, PLAN: PLAN };
+  return { create: create, GOAL: GOAL, APPLES: APPLES, HINT_AFTER: HINT_AFTER, PLAN: PLAN, TOP: TOP };
 });

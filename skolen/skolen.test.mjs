@@ -24,7 +24,7 @@ for (const size of SIZES) {
     const t = await start({ size, player: BARN });
     try {
       assert.deepEqual(await layoutProblems(t.page), []);
-      assert.equal(await t.page.locator('.apple').count(), 10);
+      assert.equal(await t.page.locator('.apple').count(), 16);
       // kurven hopper og ryster (10 %), så den skal have luft til kanten
       const luft = await t.page.getByTestId('basket').evaluate(b => { const r = b.getBoundingClientRect(); return Math.min(r.left, innerWidth - r.right) / r.width; });
       assert.ok(luft > 0.07, `kurven har for lidt luft til kanten: ${luft}`);
@@ -38,12 +38,12 @@ for (const size of SIZES) {
         assert.equal(answer, await t.page.evaluate(() => window.Skolen.game.state.task.answer), 'prikkerne på tavlen viser svaret');
         await fill(t.page, answer);
         assert.equal(await shown(t.page), answer, 'tallet på kurven tæller med');
-        if (n === 4 || n === 7) { assert.deepEqual(await layoutProblems(t.page), []); await t.shot(n === 4 ? 'plus' : 'minus'); }
+        if (n === 6 || n === 7 || n === 8) { assert.deepEqual(await layoutProblems(t.page), []); await t.shot(n === 7 ? 'plus' : n === 6 ? 'minus' : 'sidste'); }
         await t.page.locator('#check').click();
         assert.equal(await stars(t.page), n);
         if (n < 8) assert.equal(await t.page.locator('#board .answer').textContent(), String(answer), 'svaret skrives på tavlen');
       }
-      assert.deepEqual(kinds, ['count', 'count', 'add', 'add', 'add', 'sub', 'sub', 'sub']);
+      assert.deepEqual(kinds, ['add', 'sub', 'add', 'sub', 'add', 'sub', 'add', 'sub']);
       await phase(t.page, 'win');
       assert.equal(await t.page.locator('#play').isVisible(), true, 'man kan spille igen');
       await t.shot('vundet');

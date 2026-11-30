@@ -10,27 +10,26 @@ const logic = self.Skolen.logic;
 function seeded(seed = 1) { let r = seed; return () => (r = r * 16807 % 2147483647) / 2147483647; }
 function solve(g) { while (g.state.basket < g.state.task.answer) g.add(); while (g.state.basket > g.state.task.answer) g.remove(); return g.check(); }
 
-test('en omgang er otte opgaver: to tælle, tre plus, tre minus', () => {
+test('en omgang er otte opgaver: plus og minus på skift', () => {
   const g = logic.create(seeded());
   const kinds = [g.start().kind];
   for (let k = 1; k < logic.GOAL; k++) { assert.equal(solve(g), 'ok'); kinds.push(g.next().kind); }
-  assert.deepEqual(kinds, ['count', 'count', 'add', 'add', 'add', 'sub', 'sub', 'sub']);
+  assert.deepEqual(kinds, ['add', 'sub', 'add', 'sub', 'add', 'sub', 'add', 'sub']);
   assert.equal(solve(g), 'win');
   assert.equal(g.state.stars, 8);
   assert.equal(g.check(), 'ignore');
   assert.equal(g.add(), false);
 });
 
-test('alle opgaver regner rigtigt og har et svar mellem 1 og 10', () => {
+test('alle opgaver regner rigtigt, og det største tal går fra 10 op til 16 i den sidste opgave', () => {
+  assert.deepEqual([...logic.TOP], [10, 10, 11, 12, 13, 14, 15, 16]);
   for (let seed = 1; seed <= 300; seed++) {
     const g = logic.create(seeded(seed));
     let t = g.start(), prev = null;
     for (let k = 0; k < logic.GOAL; k++) {
-      const want = t.kind === 'count' ? t.a : t.kind === 'add' ? t.a + t.b : t.a - t.b;
-      assert.equal(t.answer, want);
-      assert.ok(t.answer >= 1 && t.answer <= logic.APPLES, `${t.kind} ${t.a} ${t.b}`);
-      assert.ok(t.a >= 1 && t.a <= 10 && t.b >= 0 && t.b <= 5);
-      if (t.kind !== 'count') assert.ok(t.b >= 1);
+      assert.equal(t.answer, t.kind === 'add' ? t.a + t.b : t.a - t.b);
+      assert.equal(Math.max(t.a, t.b, t.answer), logic.TOP[k], `${t.kind} ${t.a} ${t.b}`);
+      assert.ok(t.answer >= 2 && t.answer <= logic.APPLES && t.a >= 2 && t.b >= 2, `${t.kind} ${t.a} ${t.b}`);
       if (prev !== null) assert.notEqual(t.answer, prev, 'ikke samme svar to gange i træk');
       prev = t.answer;
       solve(g); t = g.next() ?? t;
@@ -38,22 +37,22 @@ test('alle opgaver regner rigtigt og har et svar mellem 1 og 10', () => {
   }
 });
 
-test('kurven: højst ti æbler, og man kan lægge tilbage', () => {
+test('kurven: højst seksten æbler, og man kan lægge tilbage', () => {
   const g = logic.create(seeded());
   assert.equal(g.add(), false, 'ingen opgave endnu');
   g.start();
   assert.equal(g.remove(), false, 'tom kurv');
-  for (let k = 0; k < 10; k++) assert.equal(g.add(), true);
+  for (let k = 0; k < 16; k++) assert.equal(g.add(), true);
   assert.equal(g.add(), false);
-  assert.equal(g.state.basket, 10);
+  assert.equal(g.state.basket, 16);
   assert.equal(g.remove(), true);
-  assert.equal(g.state.basket, 9);
+  assert.equal(g.state.basket, 15);
 });
 
 test('forkert svar koster ikke noget, og efter to forkerte vises det rigtige antal som hjælp', () => {
   const g = logic.create(seeded(2));
   const t = g.start();
-  for (let k = 0; k < (t.answer === 10 ? 9 : t.answer + 1); k++) g.add();
+  for (let k = 0; k < (t.answer === 16 ? 15 : t.answer + 1); k++) g.add();
   assert.equal(g.check(), 'wrong');
   assert.equal(g.state.stars, 0);
   assert.equal(g.hint(), 0);
@@ -85,5 +84,5 @@ test('start nulstiller en vundet omgang', () => {
   assert.equal(g.state.phase, 'win');
   g.start();
   assert.equal(g.state.stars, 0);
-  assert.equal(g.state.task.kind, 'count');
+  assert.equal(g.state.task.kind, 'add');
 });

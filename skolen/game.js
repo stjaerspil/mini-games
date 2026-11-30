@@ -4,7 +4,7 @@
   var Sk = window.Skolen, lyd = window.StjaerLyd;
   var svg = document.getElementById('scene'), play = document.getElementById('play'), check = document.getElementById('check');
   var game = Sk.logic.create(), order = [], timer = null;
-  var SCALE = [262, 294, 330, 349, 392, 440, 494, 523, 587, 659]; // ét trin op pr. æble
+  var SCALE = [262, 294, 330, 349, 392, 440, 494, 523, 587, 659, 698, 784, 880, 988, 1047, 1175]; // ét trin op pr. æble
   window.StjaerUI.start(document.getElementById('top'));
   Sk.game = game; // til tests
   Sk.scene(svg, game.GOAL);

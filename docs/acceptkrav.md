@@ -37,10 +37,10 @@
 
 ## PR 4: Skolen, Regnehelten
 
-1. Tavlen viser en opgave med tal og prikker: først tælle, så plus, så minus. Ved minus er de prikker, der trækkes fra, streget ud.
+1. Tavlen viser en opgave med tal og prikker: plus og minus på skift. Ved minus er de prikker, der trækkes fra, streget ud.
 2. Barnet svarer ved at trykke æbler ned i kurven. Hvert æble giver en tone, der går ét trin op, og tallet på kurven tæller med. Et tryk på kurven lægger et æble tilbage.
 3. Fluebenet tjekker svaret. Rigtigt svar giver en stjerne, svaret skrives på tavlen, og næste opgave kommer af sig selv.
-4. En omgang er otte opgaver: to tælle, tre plus og tre minus. Alle svar ligger mellem 1 og 10, og samme svar kommer ikke to gange i træk.
+4. En omgang er otte opgaver: plus og minus på skift. Det største tal i opgaven starter ved 10 og vokser til 16 i den sidste opgave. Træet har 16 æbler, og samme svar kommer ikke to gange i træk.
 5. Forkert svar koster ikke noget: kurven ryster, og æblerne bliver liggende, så man kan rette. Efter to forkerte svar vises det rigtige antal som tomme pladser i kurven.
 6. Otte stjerner vinder: uglen hopper, og man kan spille igen.
 7. Æbler og kurv kan bruges med tastatur. Ingen ord på skærmen, kun tal.
