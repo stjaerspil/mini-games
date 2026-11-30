@@ -1,0 +1,33 @@
+/* Klokkeringeren. Hører sammen med scene.js og game.js. */
+body.kirken { background: #8ed15a; }
+.kirken .sj-top { position: absolute; top: 0; left: 0; right: 0; }
+.stage { flex: 1 1 auto; min-height: 0; display: flex; }
+#scene { flex: 1; width: 100%; height: 100%; display: block; overflow: visible; }
+
+.bell { cursor: pointer; outline: none; }
+.bell:focus-visible .hit { opacity: .35; }
+.swing { transform-box: fill-box; transform-origin: 50% 0; }
+.bell.ring .swing { animation: k-swing .5s ease-out; }
+.bell.ring .glow { opacity: .55; }
+.bell.hint .glow { animation: k-hint .8s ease-in-out infinite; }
+.bell.no .swing { animation: k-no .4s linear; }
+body[data-phase="show"] .bell, body[data-phase="idle"] .bell, body[data-phase="win"] .bell { cursor: default; }
+@keyframes k-swing { 0% { transform: rotate(0); } 25% { transform: rotate(-11deg); } 60% { transform: rotate(7deg); } 100% { transform: rotate(0); } }
+@keyframes k-no { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@keyframes k-hint { 50% { opacity: .6; } }
+
+.candle .flame { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+.candle.lit .flame { opacity: 1; animation: k-flame 1.1s ease-in-out infinite; }
+@keyframes k-flame { 50% { transform: scale(.92, 1.08); } }
+
+.dove-in { transform-box: fill-box; transform-origin: 50% 100%; animation: k-bob 2.6s ease-in-out infinite; }
+body[data-phase="win"] .dove-in { animation: k-fly 2.4s ease-in-out infinite; }
+@keyframes k-bob { 50% { transform: translateY(-3px) rotate(-3deg); } }
+@keyframes k-fly { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-150px, -170px) rotate(-12deg); } 50% { transform: translate(0, -250px); } 75% { transform: translate(150px, -170px) rotate(12deg); } }
+
+.turn { font-size: 2.6rem; min-width: 60px; text-align: center; }
+body[data-phase="input"] .turn { animation: sj-pulse 1s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+    .bell.ring .swing, .dove-in, .candle.lit .flame { animation: none !important; }
+}
