@@ -12,3 +12,14 @@
 7. Containeren (nginx, ikke-root, port 8080) svarer på `/health`, serverer spillet og `shared/`, og logger ikke forespørgsler.
 8. CI kører licenstjek (npm-pakker, `vendor/`, eksterne adresser i HTML, Docker-images), tests og Docker-build for hvert spil.
 9. `skabelon/` kan kopieres til et nyt spil, og `docs/nyt-spil.md` beskriver vejen til Coolify og kortet.
+
+## PR 2: Kirken, Klokkeringeren
+
+1. Fire klokker med hver sin farve, sit symbol (hjerte, stjerne, sol, måne) og sin tone. Ingen tekst på skærmen.
+2. Spillet viser et mønster, og barnet gentager det. Første runde er ét slag, og hver klaret runde gør mønsteret ét slag længere.
+3. Hver klaret runde tænder et lys. Seks lys vinder: klokkerne ringer, duen flyver, og man kan spille igen.
+4. Et forkert tryk koster ikke noget: klokken ryster, og samme mønster vises igen. Efter to fejl i samme runde lyser den rigtige klokke.
+5. Tryk tæller ikke før start og mens mønsteret vises. "Hør igen" spiller mønsteret forfra.
+6. Aldrig tre ens klokker i træk.
+7. Klokkerne kan bruges med tastatur. Lyd kan slås fra i topbjælken.
+8. Virker uden login og når portalen er nede. Telefon og iPad: ingen vandret scroll, alle knapper mindst 48 px.
