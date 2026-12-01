@@ -1,0 +1,43 @@
+/* Hulebyggeren. Hører sammen med scene.js og game.js. Scenen fylder hele skærmen; bjælkerne ligger ovenpå. */
+body.boernehaven { background: #8ed15a; }
+.boernehaven .sj-top { position: absolute; top: 0; left: 0; right: 0; }
+.boernehaven .sj-bottom { position: absolute; bottom: 0; left: 0; right: 0; pointer-events: none; }
+.boernehaven .sj-bottom > * { pointer-events: auto; }
+.stage { flex: 1 1 auto; min-height: 0; display: flex; }
+#scene { flex: 1; width: 100%; height: 100%; display: block; overflow: visible; touch-action: none; user-select: none; -webkit-user-select: none; }
+
+.star { fill: #fff; opacity: .55; stroke: #c98a00; stroke-width: 3; stroke-dasharray: 8 6; }
+.star.on { fill: #ffd23f; opacity: 1; stroke-dasharray: none; }
+
+/* pladserne: stiplede omrids af brikken, der skal ligge der */
+.slot { outline: none; }
+.slot .hit { fill: #fff; opacity: 0; }
+.slot:focus-visible .hit { opacity: .3; }
+.ghost * { fill: #fff; fill-opacity: .35; stroke: #1d3557; stroke-opacity: .6; stroke-width: 4; stroke-dasharray: 12 9; }
+.ghost .d { display: none; }
+.slot .real { display: none; }
+.slot.filled .real { display: inline; animation: pop .35s ease-out; }
+.slot.filled .ghost, .slot.filled .hit { display: none; }
+.slot.glow .ghost * { fill: #57d36b; fill-opacity: .75; stroke: #1f7a33; animation: blink 0.9s ease-in-out infinite; }
+
+/* kassen med brikker */
+.piece { cursor: grab; outline: none; }
+.piece .cell { fill: #fff; opacity: .35; stroke: #8a5a2b; stroke-opacity: .4; stroke-width: 3; }
+.piece:focus-visible .cell { opacity: .7; stroke: #1d3557; stroke-width: 5; stroke-dasharray: 10 6; }
+.piece.sel .cell { fill: #ffd23f; opacity: .95; stroke: #1d3557; stroke-opacity: 1; stroke-width: 6; }
+.piece.lift { opacity: .25; }
+.piece.used { display: none; }
+.piece.no .shake { animation: shake .45s; }
+#drag { opacity: .92; }
+
+/* barnet på løbecyklen kører forbi, når en hule er færdig */
+.bike-in { transform: translateX(-900px); }
+body.ride .bike-in { animation: ride 2s ease-in-out forwards; }
+
+@keyframes pop { 0% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes blink { 50% { fill-opacity: .3; } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-12px); } 40%, 80% { transform: translateX(12px); } }
+@keyframes ride { 0% { transform: translateX(-900px); } 100% { transform: translateX(1700px); } }
+@media (prefers-reduced-motion: reduce) {
+    body.ride .bike-in { animation: none; transform: translateX(640px); }
+}

@@ -76,3 +76,12 @@
 4. Høje hop varer længere, og vinduet for et godt tryk bliver lidt smallere højt oppe (fra 0,22 til 0,14 sekund før og efter landingen).
 5. Otte stjerner vinder: hun laver salto i hvert hop, og man kan spille igen. Man kan ikke tabe.
 6. Ingen ord på skærmen, kun tal på målestokken. Virker uden login og når portalen er nede. Telefon og iPad: ingen vandret scroll, alle knapper mindst 48 px.
+
+## PR 8: Børnehaven, Hulebyggeren
+
+1. På legepladsen foran Børnehaven står en hule tegnet som stiplede omrids. Under den står en kasse med brikker: skrå pinde (hver sin vej), en kort og en lang pind, tæppe, lagen, pude, kasse, dæk og flag.
+2. Barnet trækker en brik op på den plads, der har samme form, og den bliver liggende. Man kan også trykke på brikken og så på pladsen. Hver brik giver en tone, der går ét trin op.
+3. En omgang er seks huler med 3, 4, 5, 6, 7 og 8 brikker: tipi, tipi med tæppe, lagentelt, lagentelt med flag, tipi med dæk og pude, og en hule på kasser. De sidste tre har en eller to brikker i kassen, der ikke skal bruges. Kassen blandes hver gang.
+4. En forkert brik koster ikke noget: den ryster og hopper tilbage i kassen. Sluppet ved siden af hulen hopper den bare tilbage. Efter to forkerte i samme hule lyser den plads, den valgte brik passer på.
+5. Når hulen er færdig, kommer en stjerne, et barn kører forbi på løbecykel og ringer med klokken, og næste hule kommer af sig selv. Seks stjerner vinder, og man kan spille igen. Man kan ikke tabe.
+6. Brikker og pladser kan bruges med tastatur. Ingen ord på skærmen. Virker uden login og når portalen er nede. Telefon og iPad: ingen vandret scroll, alle knapper mindst 48 px.
