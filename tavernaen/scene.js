@@ -25,17 +25,29 @@
   var HEX = { roed: '#e63b2e', gul: '#ffd23f', blaa: '#2f66d0', hvid: '#fbfbf7', orange: '#f4812a', groen: '#3fa34d', lilla: '#8e4fc2', lyseroed: '#ff9ec7', lyseblaa: '#8fd0ff', lysegul: '#fff0a0' };
   var NAMES = { roed: 'Rød saft', gul: 'Gul saft', blaa: 'Blå saft', hvid: 'Mælk' };
 
-  function tavern() { // bindingsværk, rødt tag og varmt lys i vinduerne
-    var wall = '#f2e6cf', beam = '#6b4a2f', s = '<ellipse cx="' + OX + '" cy="' + (OY + 86) + '" rx="300" ry="84" fill="#000" opacity=".08"/>', k;
-    s += box(-2.6, 0, 5.2, 2, 1.4, wall) + gable(-2.6, 0, 5.2, 2, 1.4, 0.9, '#b5442e', wall);
-    for (k = 0; k < 6; k++) s += wS(-2.6, 0, 2, k * 1.016, 0, 0.12, 1.4, beam);
-    s += wS(-2.6, 0, 2, 0, 0.66, 5.2, 0.1, beam);
-    [0, 1, 3, 4].forEach(function (k) { s += wS(-2.6, 0, 2, 0.32 + k * 1.016, 0.86, 0.5, 0.4, '#ffd27a'); s += wS(-2.6, 0, 2, 0.32 + k * 1.016, 0.18, 0.5, 0.36, '#ffd27a'); });
-    s += wS(-2.6, 0, 2, 2.27, 0, 0.6, 0.62, '#7a4b2a');
-    var a = P(2.9, 2.2, 1.1); // skilt med et hjerte, som på kortet
-    s += '<path d="M' + f(a[0]) + ' ' + f(a[1]) + ' h30" stroke="' + beam + '" stroke-width="5"/><rect x="' + f(a[0] + 8) + '" y="' + f(a[1] + 4) + '" width="40" height="34" rx="6" fill="#fffdf2" stroke="' + beam + '" stroke-width="4"/>' +
-      '<path transform="translate(' + f(a[0] + 28) + ',' + f(a[1] + 24) + ') scale(.32)" d="M0 30 C-44 2 -34 -32 -14 -28 C-6 -27 0 -20 0 -14 C0 -20 6 -27 14 -28 C34 -32 44 2 0 30Z" fill="#e63b2e"/>';
-    return s;
+  function tavern() { // samme taverna som på bykortet: tre bjælkehuse i træ og en lyskæde
+    var K = 1.6, Q = function (i, j, z) { return [(i - j) * C * T, (i + j) * 0.5 * T - (z || 0) * T]; };
+    var q = function (a, fill, x) { return '<polygon points="' + a.map(function (p) { return Q(p[0], p[1], p[2]).map(f).join(','); }).join(' ') + '" fill="' + fill + '"' + (x || '') + '/>'; };
+    var bx = function (i, j, w, d, h, c) { return q([[i + w, j, 0], [i + w, j + d, 0], [i + w, j + d, h], [i + w, j, h]], shade(c, -0.22)) + q([[i, j + d, 0], [i + w, j + d, 0], [i + w, j + d, h], [i, j + d, h]], c) + q([[i, j, h], [i + w, j, h], [i + w, j + d, h], [i, j + d, h]], shade(c, 0.25)); };
+    var gb = function (i, j, w, d, h, r, c, wall) { return q([[i, j, h], [i + w, j, h], [i + w, j + d / 2, h + r], [i, j + d / 2, h + r]], shade(c, 0.2)) + q([[i + w, j, h], [i + w, j + d, h], [i + w, j + d / 2, h + r]], shade(wall, -0.22)) + q([[i, j + d, h], [i + w, j + d, h], [i + w, j + d / 2, h + r], [i, j + d / 2, h + r]], c); };
+    var gbJ = function (i, j, w, d, h, r, c, wall) { return q([[i, j, h], [i, j + d, h], [i + w / 2, j + d, h + r], [i + w / 2, j, h + r]], shade(c, 0.2)) + q([[i + w, j, h], [i + w, j + d, h], [i + w / 2, j + d, h + r], [i + w / 2, j, h + r]], shade(c, -0.12)) + q([[i, j + d, h], [i + w, j + d, h], [i + w / 2, j + d, h + r]], wall); };
+    var wL = function (i, j, d, u, v, ww, wh, c) { return q([[i + u, j + d, v], [i + u + ww, j + d, v], [i + u + ww, j + d, v + wh], [i + u, j + d, v + wh]], c); };
+    var wR = function (i, j, w, u, v, ww, wh, c) { return q([[i + w, j + u, v], [i + w, j + u + ww, v], [i + w, j + u + ww, v + wh], [i + w, j + u, v + wh]], c); };
+    var wd = '#a9785a', rf = '#c2a184', dk = '#7d573f', d = 1.6, w = 2.9, k, v;
+    var planks = function (a, b, dd, ww, hh) { var o = ''; for (v = 0.2; v < hh; v += 0.2) o += wL(a, b, dd, 0, v, ww, 0.03, dk); return o; };
+    var s = bx(0, 0, 1, d, 1, wd) + planks(0, 0, d, 1, 1) + gbJ(0, 0, 1, d, 1, 0.8, rf, wd) +
+      bx(1, 0.2, 0.9, 1.3, 0.8, wd) + planks(1, 0.2, 1.3, 0.9, 0.8) + gb(1, 0.2, 0.9, 1.3, 0.8, 0.3, rf, wd) + wL(1, 0.2, 1.3, 0.25, 0, 0.4, 0.6, '#4a3326') +
+      bx(1.9, 0, 1, d, 1, wd) + planks(1.9, 0, d, 1, 1) + gbJ(1.9, 0, 1, d, 1, 0.8, rf, wd) + wR(1.9, 0, 1, 0.5, 0.35, 0.5, 0.4, '#4a3326');
+    var bc = ['#ff4d4d', '#ffd23f', '#4cd964', '#3da9fc', '#fff'], wire = 'M', bulbs = '';
+    for (k = 0; k <= 12; k++) {
+      var u = k / 12 * w, z = 0.92 - Math.pow(Math.sin(k / 12 * Math.PI * 3), 2) * 0.14, p = Q(u, d + 0.06, z);
+      wire += (k ? 'L' : '') + f(p[0]) + ' ' + f(p[1]);
+      bulbs += '<circle class="blink" cx="' + f(p[0]) + '" cy="' + f(p[1] + 3) + '" r="5.500" fill="' + bc[k % 5] + '"/>';
+    }
+    s += '<path d="' + wire + '" stroke="#333" stroke-width="1.200" fill="none"/>' + bulbs;
+    var c0 = Q(w / 2, d / 2, 0);
+    return '<ellipse cx="' + OX + '" cy="' + (OY + 64) + '" rx="270" ry="70" fill="#000" opacity=".08"/>' +
+      '<g transform="translate(' + f(OX - c0[0] * K) + ',' + f(OY + 58 - c0[1] * K) + ') scale(' + K + ')">' + s + '</g>';
   }
   function tree(x, y, s) {
     var g = '#3fa34d';

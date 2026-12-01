@@ -34,11 +34,14 @@ body[data-phase="win"] #guest .guest-in { animation: t-hop .5s ease-in-out infin
 #bubble.empty { display: none; }
 .flames-in { transform-box: fill-box; transform-origin: 50% 100%; animation: t-flame .7s ease-in-out infinite alternate; }
 @keyframes t-flame { to { transform: scale(1.06, .92); } }
+.blink { animation: t-blink 1.6s ease-in-out infinite; }
+.blink:nth-of-type(2n) { animation-delay: -.8s; }
+@keyframes t-blink { 50% { opacity: .45; } }
 .notes { opacity: 0; }
 #piano.play .notes { animation: t-note .7s ease-out; }
 @keyframes t-note { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-40px); } }
 
 @media (prefers-reduced-motion: reduce) {
-    .flames-in, body[data-phase="win"] #guest .guest-in { animation: none !important; }
+    .blink, .flames-in, body[data-phase="win"] #guest .guest-in { animation: none !important; }
     .bottle-in { transition: none; }
 }
