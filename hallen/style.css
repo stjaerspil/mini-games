@@ -1,0 +1,23 @@
+/* Trampolinspring. Hører sammen med scene.js og game.js. Scenen fylder hele skærmen; bjælkerne ligger ovenpå. */
+body.hallen { background: #8ed15a; }
+.hallen .sj-top { position: absolute; top: 0; left: 0; right: 0; }
+.hallen .sj-bottom { position: absolute; bottom: 0; left: 0; right: 0; pointer-events: none; }
+.hallen .sj-bottom > * { pointer-events: auto; }
+.stage { flex: 1 1 auto; min-height: 0; display: flex; }
+#scene { flex: 1; width: 100%; height: 100%; display: block; overflow: visible; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+
+.star { fill: #fff; opacity: .55; stroke: #c98a00; stroke-width: 3; stroke-dasharray: 8 6; }
+.star.on { fill: #ffd23f; opacity: 1; stroke-dasharray: none; }
+.num { font: 800 44px ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif; fill: #1d3557; text-anchor: middle; opacity: .55; }
+.mark.here .num { opacity: 1; fill: #8e4fc2; }
+.mark.here path { stroke: #8e4fc2; }
+
+.hit { fill: #fff; opacity: 0; }
+#tramp { cursor: pointer; outline: none; }
+#tramp:focus-visible .hit { opacity: .3; }
+.glow { fill: #57d36b; opacity: 0; transition: opacity .06s; }
+body.now .glow { opacity: .9; }
+
+.arms-up { display: none; }
+#gym.up .arms-up { display: inline; }
+#gym.up .arms-down { display: none; }

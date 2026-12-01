@@ -67,3 +67,12 @@
 6. Otte stjerner tænder bålet, og man kan spille igen. Klaveret spiller Mester Jakob, en tone pr. tryk, når som helst.
 7. Flasker, glas og klaver kan bruges med tastatur. Ingen ord på skærmen, kun farver og billeder.
 8. Virker uden login og når portalen er nede. Telefon og iPad: ingen vandret scroll, alle knapper mindst 48 px.
+
+## PR 7: Hallen, Trampolinspring
+
+1. En gymnast hopper af sig selv på en trampolin foran Hallen. Trampolinen lyser grønt lige omkring hver landing.
+2. Trykker barnet, mens den lyser (på trampolinen, hvor som helst på scenen eller med mellemrum), hopper hun et trin højere. Ingen tryk: et trin lavere. For tidligt tryk: samme højde. Højst ét tryk tæller pr. hop.
+3. Der hænger en stjerne ved hvert af de otte trin, og en målestok med tallene 1 til 8. Hun tager stjernen, første gang hun når et nyt trin, og stjernerne mistes ikke, når hun falder.
+4. Høje hop varer længere, og vinduet for et godt tryk bliver lidt smallere højt oppe (fra 0,22 til 0,14 sekund før og efter landingen).
+5. Otte stjerner vinder: hun laver salto i hvert hop, og man kan spille igen. Man kan ikke tabe.
+6. Ingen ord på skærmen, kun tal på målestokken. Virker uden login og når portalen er nede. Telefon og iPad: ingen vandret scroll, alle knapper mindst 48 px.
