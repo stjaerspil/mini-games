@@ -85,3 +85,12 @@
 4. En forkert brik koster ikke noget: den ryster og hopper tilbage i kassen. Sluppet ved siden af hulen hopper den bare tilbage. Efter to forkerte i samme hule lyser den plads, den valgte brik passer på.
 5. Når hulen er færdig, kommer en stjerne, et barn kører forbi på løbecykel og ringer med klokken, og næste hule kommer af sig selv. Seks stjerner vinder, og man kan spille igen. Man kan ikke tabe.
 6. Brikker og pladser kan bruges med tastatur. Ingen ord på skærmen. Virker uden login og når portalen er nede. Telefon og iPad: ingen vandret scroll, alle knapper mindst 48 px.
+
+## PR 9: Bakkegården, Pixelmaleren
+
+1. Bakkegården er et kontorfællesskab: øverst står huset som på bykortet, og på kontorets store skærm står et lille pixelbillede. Under den står barnets computer med hvide felter, og på hver side tre farver (rød, gul, blå, grøn, brun og sort).
+2. Barnet vælger en farve og trykker på felterne for at male billedet af. Et tryk med samme farve gør feltet hvidt igen. Hver farve har sin egen tone.
+3. Billedet er færdigt, så snart alle felter passer, også de hvide: skærmene bliver grønne, der kommer en stjerne, og næste billede kommer af sig selv.
+4. En omgang er seks billeder: stjerneskud 3x3, hjerte 4x4, hus 4x4 med to farver, træ 5x5 med to farver, computer og robot 5x5 med tre farver.
+5. Man kan ikke tabe. Efter tre forkerte tryk på samme billede får de felter, der ikke passer, en rød stiplet ramme.
+6. Seks stjerner vinder, og man kan spille igen. Felter og farver kan bruges med tastatur. Ingen ord på skærmen. Virker uden login og når portalen er nede. Telefon og iPad: ingen vandret scroll, alle knapper mindst 48 px.

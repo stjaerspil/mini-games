@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="da">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; script-src 'self' https://stjaerspillet.dk; connect-src https://stjaerspillet.dk; style-src 'self'; img-src 'self' data: https://stjaerspillet.dk; base-uri 'none'; form-action 'none'" />
+    <title>Pixelmaleren · Stjær Spillet</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="shared/stjaer-ui.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bakkegaarden">
+<header class="sj-top" id="top"></header>
+<main class="stage">
+    <svg id="scene" role="img" aria-label="Kontoret på Bakkegården i Stjær, hvor man maler et billede af på sin computer"></svg>
+</main>
+<footer class="sj-bottom">
+    <button id="play" class="sj-btn sj-btn-go" type="button" aria-label="Start"><span aria-hidden="true">▶</span></button>
+</footer>
+<script src="https://stjaerspillet.dk/sdk/stjaer.js"></script>
+<script src="shared/stjaer-lyd.js"></script>
+<script src="shared/stjaer-ui.js"></script>
+<script src="logic.js"></script>
+<script src="scene.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
