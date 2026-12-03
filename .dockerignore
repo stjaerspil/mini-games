@@ -1,0 +1,18 @@
+# Kun spilmapperne, shared/ og docker/nginx.conf skal med i containeren.
+.git
+.github
+.gitignore
+.dockerignore
+node_modules
+screenshots
+tests
+tools
+docs
+skabelon
+Dockerfile
+README.md
+package.json
+package-lock.json
+TREDJEPART.json
+**/*.test.mjs
+**/*.md

@@ -9,9 +9,9 @@ export const SIZES = [
 ];
 export const BARN = { id: '0193f0d2-0000-7000-8000-000000000001', avatar: 'unicorn', avatarEmoji: '🦄', avatarName: 'Enhjørning', name: null, isAdult: false };
 
-/** Portalens SDK efterlignet: samme flade som https://stjaerspillet.dk/sdk/stjaer.js, men uden netværk. */
+/** Portalens SDK efterlignet: samme flade som /sdk/stjaer.js på portalen, men uden netværk. */
 function fakeSdk(mig) {
-  return `window.__nav=[];window.Stjaer={portal:'https://stjaerspillet.dk',
+  return `window.__nav=[];window.Stjaer={portal:location.origin,spil:location.pathname.split('/')[2],
     mig:function(){return ${mig === 'fejl' ? "Promise.reject(new Error('nede'))" : `Promise.resolve(${JSON.stringify(mig)})`}},
     logInd:function(){window.__nav.push('logInd')},skiftSpiller:function(){window.__nav.push('skiftSpiller')}};`;
 }
@@ -26,7 +26,7 @@ export async function open(game, { size = SIZES[0], player = null, sdk = 'ok', q
   page.on('pageerror', e => problems.push(String(e)));
   page.on('console', m => { if (m.type() === 'error') problems.push(m.text()); });
   const mig = { loggedIn: !!player, player, roles: [], links: {} };
-  await page.route('https://stjaerspillet.dk/**', route => sdk === 'nede' ? route.abort()
+  await page.route('**/sdk/stjaer.js', route => sdk === 'nede' ? route.abort()
     : route.fulfill({ contentType: 'text/javascript', body: fakeSdk(sdk === 'fejl' ? 'fejl' : mig) }));
   await page.goto(url + query);
   return {

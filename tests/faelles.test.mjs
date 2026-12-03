@@ -10,7 +10,7 @@ for (const size of SIZES) {
     const t = await open('skabelon', { size });
     try {
       await t.page.getByTestId('login').waitFor();
-      assert.equal(await t.page.getByTestId('home').getAttribute('href'), 'https://stjaerspillet.dk/');
+      assert.equal(await t.page.getByTestId('home').getAttribute('href'), '/');
       assert.deepEqual(await layoutProblems(t.page), []);
       await t.page.getByTestId('login').click();
       assert.deepEqual(await t.page.evaluate(() => window.__nav), ['logInd']);
