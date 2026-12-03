@@ -94,3 +94,11 @@
 4. En omgang er seks billeder: stjerneskud 3x3, hjerte 4x4, hus 4x4 med to farver, træ 5x5 med to farver, computer og robot 5x5 med tre farver.
 5. Man kan ikke tabe. Efter tre forkerte tryk på samme billede får de felter, der ikke passer, en rød stiplet ramme.
 6. Seks stjerner vinder, og man kan spille igen. Felter og farver kan bruges med tastatur. Ingen ord på skærmen. Virker uden login og når portalen er nede. Telefon og iPad: ingen vandret scroll, alle knapper mindst 48 px.
+
+## Ét domæne: alle spil under /spil/
+
+1. Alle spil serveres fra én container på `https://stjaerspillet.dk/spil/<spil>/`; det fælles ligger på `/spil/shared/`.
+2. `/spil/<spil>` uden skråstreg sender videre til `/spil/<spil>/`, og `/spil/` sender til kortet.
+3. Spillene henter portalens hjælper fra `/sdk/stjaer.js` og har ingen adresser med domæne i koden.
+4. `docs/spil-regler.md` beskriver reglerne for alle spil, og `tests/regler.test.mjs` håndhæver dem i CI.
+5. Lyd slået fra i portalen er også slået fra i spillene (fælles nøgle `stjaer:lyd-slukket`).

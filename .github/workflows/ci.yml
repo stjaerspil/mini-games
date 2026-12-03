@@ -47,17 +47,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Byg og afprøv containeren for hvert spil
+      - name: Byg og afprøv containeren med alle spil
         run: |
           set -euo pipefail
-          for file in */Dockerfile; do
+          docker build -q -t stjaerspil-mini-games:ci .
+          id=$(docker run -d -p 8080:8080 stjaerspil-mini-games:ci)
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/health >/dev/null 2>&1 && break; sleep 0.5; done
+          code() { curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "http://127.0.0.1:8080$1"; }
+          for file in */index.html; do
             game=$(dirname "$file")
-            docker build -q -f "$file" -t "stjaerspil-$game:ci" .
-            id=$(docker run -d -p 8080:8080 "stjaerspil-$game:ci")
-            for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/health >/dev/null 2>&1 && break; sleep 0.5; done
-            curl -fsS http://127.0.0.1:8080/ | grep -q "<title>"
-            curl -fsS http://127.0.0.1:8080/shared/stjaer-ui.js >/dev/null
-            test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/Dockerfile)" = 404
-            docker rm -f "$id" >/dev/null
+            [ "$game" = skabelon ] && continue
+            # Som bag Traefik (præfikset /spil er fjernet) og med præfikset på.
+            curl -fsS "http://127.0.0.1:8080/$game/" | grep -q "<title>"
+            curl -fsS "http://127.0.0.1:8080/spil/$game/" | grep -q "<title>"
+            test "$(code "/$game")" = "302 http://127.0.0.1:8080/spil/$game/"
+            test "$(code "/spil/$game")" = "302 http://127.0.0.1:8080/spil/$game/"
             echo "ok: $game"
           done
+          curl -fsS http://127.0.0.1:8080/shared/stjaer-ui.js >/dev/null
+          curl -fsS http://127.0.0.1:8080/spil/shared/stjaer-ui.js >/dev/null
+          test "$(code /spil/)" = "302 http://127.0.0.1:8080/"
+          for hidden in /Dockerfile /docker/nginx.conf /README.md /package.json /tests/helpers.mjs /skabelon/ /kirken/logic.test.mjs /.dockerignore; do
+            test "$(code "$hidden")" = "404 " || { echo "skulle være 404: $hidden"; exit 1; }
+          done
+          docker rm -f "$id" >/dev/null

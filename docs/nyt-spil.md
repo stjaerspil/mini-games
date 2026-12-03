@@ -5,19 +5,20 @@ Portalens side af sagen (login, `Stjaer.mig()`, gem og hent indhold) står i por
 ## 1. Mappen
 
 1. Kopiér `skabelon/` til en mappe med spillets navn: ét ord med små bogstaver, tal og bindestreg (fx `soeen`).
-2. Ret de to `skabelon` i mappens `Dockerfile` til det nye navn.
-3. Byg spillet i `index.html`, `style.css` og `game.js`. Regler, der kan testes uden skærm, lægges i en fil for sig
+   Mappens navn bliver spillets adresse: `https://stjaerspillet.dk/spil/<spil>/`.
+2. Byg spillet i `index.html`, `style.css` og `game.js`. Regler, der kan testes uden skærm, lægges i en fil for sig
    (se `kirken/logic.js`) med tests i `<spil>/<navn>.test.mjs`.
+3. Følg [spil-regler.md](spil-regler.md): relative stier, præfiks på alt i `localStorage`, intet manifest og ingen service worker.
 
 ## 2. Det fælles
 
 ```html
-<link rel="stylesheet" href="shared/stjaer-ui.css" />
+<link rel="stylesheet" href="../shared/stjaer-ui.css" />
 <header class="sj-top" id="top"></header>
 ...
-<script src="https://stjaerspillet.dk/sdk/stjaer.js"></script>
-<script src="shared/stjaer-lyd.js"></script>
-<script src="shared/stjaer-ui.js"></script>
+<script src="/sdk/stjaer.js"></script>
+<script src="../shared/stjaer-lyd.js"></script>
+<script src="../shared/stjaer-ui.js"></script>
 ```
 
 ```js
@@ -36,12 +37,9 @@ StjaerLyd.tryk(); StjaerLyd.rigtigt(); StjaerLyd.forkert();
 
 ## 3. Coolify
 
-Opret en app i samme projekt og environment som portalen:
-
-- Kilde: `stjaerspil/mini-games`, branch `main`, build pack Dockerfile.
-- Base directory `/`, Dockerfile location `/<spil>/Dockerfile` (containeren skal også have `shared/` med).
-- Watch paths: `<spil>/**`, `shared/**` og `docker/**`, så kun berørte spil deployes.
-- Port `8080`, health check `/health`, domæne `https://<spil>.stjaerspillet.dk`. Certifikatet laves automatisk.
+Der er intet at oprette. Alle spil i repoet ligger i én Coolify-app, `mini-games`, med domænet
+`https://stjaerspillet.dk/spil`. Den bygges fra `Dockerfile` i roden og deployes af sig selv, når `main` ændres.
+En ny mappe med en `index.html` er derfor live på `/spil/<spil>/`, så snart PR'en er merget.
 
 ## 4. Kortet
 
@@ -50,10 +48,10 @@ Giv portalen tre miljøvariabler og genstart den (næste ledige nummer i stedet 
 ```
 FrontPage__Games__0__Place=kirken
 FrontPage__Games__0__Name=Klokkeringeren
-FrontPage__Games__0__Url=https://kirken.stjaerspillet.dk/
+FrontPage__Games__0__Url=/spil/kirken/
 ```
 
 ## 5. Før en PR merges
 
-- `npm test` og `npm run licenstjek` er grønne.
+- `npm test` (også regeltjekket i `tests/regler.test.mjs`) og `npm run licenstjek` er grønne.
 - Spillet er prøvet i telefon- og iPad-størrelse, med og uden login.
