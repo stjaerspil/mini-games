@@ -127,7 +127,7 @@ test('klaveret spiller Mester Jakob, en tone pr. tryk, også før start', async 
 test('spillet virker uden login og når portalen er nede', async () => {
   const t = await start({ sdk: 'nede' });
   try {
-    await t.page.getByTestId('login').waitFor();
+    await t.page.getByTestId('login').waitFor({ state: 'attached' });
     await t.page.locator('#play').click();
     for (const c of RECIPE[await want(t.page)]) await pour(t.page, c);
     await serve(t.page);

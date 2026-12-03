@@ -118,7 +118,7 @@ test('klokkerne kan bruges med tastatur og har hver sin tone', async () => {
 test('spillet virker uden login og når portalen er nede', async () => {
   const t = await start({ sdk: 'nede' });
   try {
-    await t.page.getByTestId('login').waitFor();
+    await t.page.getByTestId('login').waitFor({ state: 'attached' });
     await t.page.locator('#play').click();
     const seq = await listen(t.page);
     await tap(t.page, seq[0]);

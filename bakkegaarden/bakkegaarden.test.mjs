@@ -80,7 +80,7 @@ test('billedet kan males med tastatur', async () => {
 test('intet kan males før start, og spillet virker når portalen er nede', async () => {
   const t = await start({ sdk: 'nede' });
   try {
-    await t.page.getByTestId('login').waitFor();
+    await t.page.getByTestId('login').waitFor({ state: 'attached' });
     await t.page.locator('.cell[data-k="4"]').click();
     assert.equal(await t.page.locator('.cell[data-k="4"] .px').getAttribute('fill'), '#ffffff');
     await t.page.locator('#play').click();

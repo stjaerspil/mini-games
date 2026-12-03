@@ -94,7 +94,7 @@ test('intet sker før start, og trykket tæller hvor som helst på scenen', asyn
 test('spillet virker uden login og når portalen er nede', async () => {
   const t = await start({ sdk: 'nede' });
   try {
-    await t.page.getByTestId('login').waitFor();
+    await t.page.getByTestId('login').waitFor({ state: 'attached' });
     await t.page.locator('#play').click();
     await hopNow(t.page);
     await t.page.waitForFunction(() => Number(document.body.dataset.stars) >= 1);

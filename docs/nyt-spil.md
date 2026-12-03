@@ -14,16 +14,20 @@ Portalens side af sagen (login, `Stjaer.mig()`, gem og hent indhold) står i por
 
 ```html
 <link rel="stylesheet" href="../shared/stjaer-ui.css" />
+<link rel="stylesheet" href="../shared/stjaer-top.css" />
 <header class="sj-top" id="top"></header>
 ...
 <script src="/sdk/stjaer.js"></script>
 <script src="../shared/stjaer-lyd.js"></script>
+<script src="../shared/stjaer-top.js"></script>
 <script src="../shared/stjaer-ui.js"></script>
 ```
 
 ```js
-// Topbjælken: hjem til kortet, lyd til/fra og spillerens figur (eller en log ind-knap).
-StjaerUI.start(document.getElementById("top")).then(function (mig) {
+// Toppen: tilbage-pil til kortet og burgermenu (spiller, lyd til/fra og spillets egne indstillinger). Se spil-regler.md punkt 8.
+StjaerUI.start(document.getElementById("top"), {
+  punkter: [{ id: "fart", ikon: "🐢", tekst: "Langsom", taendt: false, tryk: function (p) { p.opdater({ taendt: !p.taendt }); } }]  // kan udelades
+}).then(function (mig) {
   // mig.player er null uden login. Spillet skal kunne spilles alligevel.
 });
 StjaerLyd.klokke(392);   // en klokketone (Hz)

@@ -64,6 +64,9 @@ for (const spil of games) {
     const html = readFileSync(join(ROOT, spil, 'index.html'), 'utf8');
     assert.ok(html.includes(`content="${CSP}"`), 'Content-Security-Policy som i docs/spil-regler.md');
     assert.ok(html.includes('<script src="/sdk/stjaer.js"></script>'), 'henter portalens hjælper same-origin');
+    assert.ok(html.includes('<script src="../shared/stjaer-top.js"></script>') && html.includes('href="../shared/stjaer-top.css"'), 'bruger den fælles top (punkt 8)');
+    assert.equal((html.match(/<header\b/g) || []).length, 1, 'kun én top');
+    assert.match(html, /<header class="sj-top" id="top"><\/header>/, 'toppen er tom i HTML: pil og menu tegnes af stjaer-top.js');
   });
 }
 
