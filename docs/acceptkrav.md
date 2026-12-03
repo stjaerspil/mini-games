@@ -2,7 +2,7 @@
 
 ## PR 1: fundament
 
-1. `shared/stjaer-ui.js` tegner en topbjælke med hjem til kortet, lyd til/fra og enten spillerens figur eller en log ind-knap.
+1. `shared/stjaer-ui.js` tegner toppen (`shared/stjaer-top.js`): tilbage-pil til kortet til venstre og burgermenu til højre med spiller, Skift spiller eller Log ind, lyd til/fra og spillets egne punkter.
    Navnet vises kun, hvis portalen sender det, og det indsættes som tekst.
 2. Et tryk på figuren fører til "skift spiller"; et tryk på nøglen fører til login. Begge kommer tilbage til spillet.
 3. Spillet kan spilles uden login, og når portalen er nede eller svarer med fejl.
@@ -21,7 +21,7 @@
 4. Et forkert tryk koster ikke noget: klokken ryster, og samme mønster vises igen. Efter to fejl i samme runde lyser den rigtige klokke.
 5. Tryk tæller ikke før start og mens mønsteret vises. "Hør igen" spiller mønsteret forfra.
 6. Aldrig tre ens klokker i træk.
-7. Klokkerne kan bruges med tastatur. Lyd kan slås fra i topbjælken.
+7. Klokkerne kan bruges med tastatur. Lyd kan slås fra i menuen.
 8. Virker uden login og når portalen er nede. Telefon og iPad: ingen vandret scroll, alle knapper mindst 48 px.
 
 ## PR 3: Søen, Fiskeren

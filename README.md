@@ -6,7 +6,7 @@ Reglerne for det står i [docs/spil-regler.md](docs/spil-regler.md). Portalen st
 ingen hemmeligheder og intet byggetrin.
 
 ```
-shared/      fælles for alle spil: topbjælke (stjaer-ui), lyde (stjaer-lyd) og udseende
+shared/      fælles for alle spil: top med tilbage-pil og burgermenu (stjaer-top, stjaer-ui), lyde (stjaer-lyd) og udseende
 skabelon/    det mindste spil: kopiér mappen for at lave et nyt
 <spil>/      ét spil pr. mappe: index.html, style.css, game.js
 docker/      fælles nginx-opsætning (alle spil ligger i én container, se Dockerfile)

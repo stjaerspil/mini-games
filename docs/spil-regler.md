@@ -85,6 +85,24 @@ Uden præfiks overskriver spillene hinanden.
 Alle spil kører som samme "side" i browserens øjne: et spil kan læse andre spils lager og kalde portalens API som
 spilleren. Derfor ligger der kun vores egne spil på domænet. Ingen tredjeparts-scripts, trackere eller annoncer.
 
+## 8. Toppen: tilbage-pil og burgermenu
+
+Alle spil har samme top, så børnene kender den fra spil til spil. Den kommer fra `shared/stjaer-top.js` og `shared/stjaer-top.css`.
+
+- Øverst til venstre: tilbage-pilen til kortet (`/`). Den er altid synlig.
+- Øverst til højre: burgermenuen. I den ligger spilleren, Skift spiller eller Log ind, lyd til/fra og spillets egne indstillinger.
+- Ingen andre knapper i toppen, og ingen egen hjem-, lyd-, spiller- eller log ind-knap andre steder i spillet.
+- Spillets egne indstillinger lægges i menuen som punkter (`punkter` i `start(...)` eller `StjaerTop.punkt({...})`): ikon + kort tekst.
+  Et punkt med `taendt` er tænd/sluk og lader menuen stå åben; et punkt uden er en handling og lukker menuen.
+- Lyd følger `stjaer:lyd-slukket` (punkt 3). Spil med egen lyd (fx Phaser) læser nøglen ved start og lytter på
+  window-hændelsen `stjaer:lyd` (`e.detail.slukket`).
+- Menuen sender window-hændelsen `stjaer:menu` (`e.detail.aaben`). Hold pause, mens den er åben, hvis spillet har tid eller fart.
+- Spil i dette repo: `StjaerUI.start(document.getElementById("top"), { punkter: [...] })` (se `docs/nyt-spil.md`).
+- Spil i eget repo henter de samme filer med relativ sti, da de ligger på samme domæne (`/spil/shared/`):
+  `<link rel="stylesheet" href="../shared/stjaer-top.css" />`, `<script src="../shared/stjaer-top.js"></script>` og kalder
+  `StjaerTop.start(null, { punkter: [...] })`. Uden element lægges toppen fast oven på spillet. Lokalt findes filerne ikke,
+  så tjek `window.StjaerTop` først.
+
 ## Tjekliste før et spil går live
 
 1. Åbn `/spil/<spil>/` og se i netværksfanen: ingen 404, ingen kald til andre domæner eller subdomæner.
@@ -92,4 +110,5 @@ spilleren. Derfor ligger der kun vores egne spil på domænet. Ingen tredjeparts
 3. Søg efter `localStorage`, `sessionStorage`, `indexedDB`, `caches`: alle navne har spillets præfiks.
 4. Intet manifest, ingen `serviceWorker`.
 5. Log ind, skift spiller og gå hjem til kortet fra spillet: man kommer tilbage til `/spil/<spil>/` og bliver på domænet.
-6. Installér `stjaerspillet.dk` på en iPads hjemmeskærm, åbn spillet fra kortet: ingen browserbjælke.
+6. Toppen viser kun tilbage-pilen og burgermenuen, og lyd slukket på forsiden er også slukket i spillet.
+7. Installér `stjaerspillet.dk` på en iPads hjemmeskærm, åbn spillet fra kortet: ingen browserbjælke.

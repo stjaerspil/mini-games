@@ -130,7 +130,7 @@ test('drejes skærmen, tegnes søen om, og spillet fortsætter med samme fangst'
 test('spillet virker uden login og når portalen er nede', async () => {
   const t = await open('soeen', { sdk: 'nede' });
   try {
-    await t.page.getByTestId('login').waitFor();
+    await t.page.getByTestId('login').waitFor({ state: 'attached' });
     await t.page.locator('#play').click();
     await land(t.page, 'fish'); await tap(t.page, 'fish');
     assert.equal(await pips(t.page), 1);

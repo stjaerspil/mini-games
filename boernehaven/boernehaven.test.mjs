@@ -113,7 +113,7 @@ test('hulen kan bygges med tastatur', async () => {
 test('intet kan flyttes før start, og spillet virker når portalen er nede', async () => {
   const t = await start({ sdk: 'nede' });
   try {
-    await t.page.getByTestId('login').waitFor();
+    await t.page.getByTestId('login').waitFor({ state: 'attached' });
     assert.equal(await t.page.locator('.slot').count(), 3, 'den første hule ses før start');
     assert.equal(await t.page.locator('.piece').count(), 0, 'kassen er tom før start');
     await t.page.locator('.slot').first().dispatchEvent('pointerdown');

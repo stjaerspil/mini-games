@@ -130,7 +130,7 @@ test('hvert æble giver en tone, der går op', async () => {
 test('spillet virker uden login og når portalen er nede', async () => {
   const t = await start({ sdk: 'nede' });
   try {
-    await t.page.getByTestId('login').waitFor();
+    await t.page.getByTestId('login').waitFor({ state: 'attached' });
     await t.page.locator('#play').click();
     await fill(t.page, await readBoard(t.page));
     await t.page.locator('#check').click();
