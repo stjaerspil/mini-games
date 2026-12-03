@@ -138,7 +138,9 @@
     top.appendChild(tilbage); top.appendChild(menu);
 
     bag.addEventListener("click", luk);
-    menu.addEventListener("toggle", function () { send("stjaer:menu", { aaben: menu.open }); });
+    // Browseren kan slå hurtige åbn/luk sammen til én toggle-hændelse: send kun, når tilstanden faktisk er en anden end sidst.
+    var sidst = false;
+    menu.addEventListener("toggle", function () { if (menu.open !== sidst) { sidst = menu.open; send("stjaer:menu", { aaben: sidst }); } });
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { luk(); knap.focus(); } });
     global.addEventListener("pageshow", luk); // tilbage-knappen kan vise siden fra cachen med menuen åben
     (valg.punkter || []).forEach(punkt);

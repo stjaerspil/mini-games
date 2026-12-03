@@ -66,15 +66,15 @@ test('menuen lukker ved tryk udenfor og med Escape, og siger til når den åbner
   try {
     await t.page.evaluate(() => { window.__menu = []; window.addEventListener('stjaer:menu', e => window.__menu.push(e.detail.aaben)); });
     const sound = t.page.getByTestId('sound');
+    const besked = (n) => t.page.waitForFunction(n => window.__menu.length === n, n); // toggle-hændelsen kommer lige efter
     await t.page.getByTestId('menu').click();
-    await sound.waitFor();
+    await sound.waitFor(); await besked(1);
     await t.page.mouse.click(40, 600);
-    await sound.waitFor({ state: 'hidden' });
+    await sound.waitFor({ state: 'hidden' }); await besked(2);
     await t.page.getByTestId('menu').click();
-    await sound.waitFor();
+    await sound.waitFor(); await besked(3);
     await t.page.keyboard.press('Escape');
-    await sound.waitFor({ state: 'hidden' });
-    await t.page.waitForFunction(() => window.__menu.length === 4); // toggle-hændelsen kommer lige efter
+    await sound.waitFor({ state: 'hidden' }); await besked(4);
     assert.deepEqual(await t.page.evaluate(() => window.__menu), [true, false, true, false]);
     assert.deepEqual(t.problems, []);
   } finally { await t.close(); }
