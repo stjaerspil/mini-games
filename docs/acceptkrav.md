@@ -95,6 +95,8 @@
 5. Man kan ikke tabe. Efter tre forkerte tryk på samme billede får de felter, der ikke passer, en rød stiplet ramme.
 6. Seks stjerner vinder, og man kan spille igen. Felter og farver kan bruges med tastatur. Ingen ord på skærmen. Virker uden login og når portalen er nede. Telefon og iPad: ingen vandret scroll, alle knapper mindst 48 px.
 
+7. Bakkegården øverst er tegnet efter fotos af den rigtige gård, som på bykortet (portalens `kort.js`): røde mursten, sort sokkel, lyst falstag, hvide trapezkviste, højt glasparti og buede staldvinduer.
+
 ## Ét domæne: alle spil under /spil/
 
 1. Alle spil serveres fra én container på `https://stjaerspillet.dk/spil/<spil>/`; det fælles ligger på `/spil/shared/`.
