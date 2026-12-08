@@ -2,7 +2,7 @@
 
 ## PR 1: fundament
 
-1. `shared/stjaer-ui.js` tegner toppen (`shared/stjaer-top.js`): tilbage-pil til kortet til venstre og burgermenu til højre med spiller, Skift spiller eller Log ind, lyd til/fra og spillets egne punkter.
+1. `shared/stjaer-ui.js` tegner toppen (`shared/stjaer-top.js`): tilbage-pil til venstre (ét skridt tilbage: til spillets menu, når spillet har sagt det med `StjaerTop.tilbage(fn)`, ellers til kortet) og burgermenu til højre med spiller, Skift spiller eller Log ind, lyd til/fra, spillets egne punkter og altid "Til bykortet".
    Navnet vises kun, hvis portalen sender det, og det indsættes som tekst.
 2. Et tryk på figuren fører til "skift spiller"; et tryk på nøglen fører til login. Begge kommer tilbage til spillet.
 3. Spillet kan spilles uden login, og når portalen er nede eller svarer med fejl.

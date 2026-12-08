@@ -103,6 +103,52 @@ test('spillets egne punkter ligger i menuen: tænd/sluk bliver åben, en handlin
   } finally { await t.close(); }
 });
 
+test('pilen går ét skridt tilbage: til spillets menu inde i en bane, ellers til kortet', async () => {
+  const t = await open('skabelon');
+  try {
+    await t.page.locator('.st-top[data-klar]').waitFor();
+    const home = t.page.getByTestId('home');
+    assert.equal(await home.getAttribute('data-maal'), 'kort');
+    assert.equal(await home.getAttribute('aria-label'), 'Tilbage til kortet');
+    // Barnet går ind i en bane: spillet beder pilen om at gå til spillets menu.
+    await t.page.evaluate(() => { window.__tilbage = 0; window.StjaerTop.tilbage(() => { window.__tilbage++; window.StjaerTop.tilbage(null); }); });
+    assert.equal(await home.getAttribute('data-maal'), 'spil');
+    const url = t.page.url();
+    await home.click();
+    assert.equal(await t.page.evaluate(() => window.__tilbage), 1);
+    assert.equal(t.page.url(), url, 'blev i spillet');
+    // Nu står barnet i spillets menu: pilen går igen til kortet.
+    assert.equal(await home.getAttribute('data-maal'), 'kort');
+    assert.equal(await home.getAttribute('href'), '/');
+    assert.deepEqual(t.problems, []);
+  } finally { await t.close(); }
+});
+
+test('burgermenuen har altid "Til bykortet", også inde i en bane', async () => {
+  const t = await open('skabelon');
+  try {
+    await t.page.evaluate(() => window.StjaerTop.tilbage(() => {}));
+    await t.page.getByTestId('menu').click();
+    const kort = t.page.getByTestId('kort');
+    assert.equal(await kort.isVisible(), true);
+    assert.equal(await kort.getAttribute('href'), '/');
+    assert.deepEqual(await layoutProblems(t.page), []);
+    await t.shot('menu-til-bykortet');
+    assert.deepEqual(t.problems, []);
+  } finally { await t.close(); }
+});
+
+test('går spillets eget skridt tilbage galt, kommer barnet ud til kortet', async () => {
+  const t = await open('skabelon');
+  try {
+    await t.page.locator('.st-top[data-klar]').waitFor();
+    await t.page.route(u => new URL(u).pathname === '/', r => r.fulfill({ contentType: 'text/html', body: '<p id="kortet">kort</p>' }));
+    await t.page.evaluate(() => window.StjaerTop.tilbage(() => { throw new Error('ups'); }));
+    await t.page.getByTestId('home').click();
+    await t.page.locator('#kortet').waitFor();
+  } finally { await t.close(); }
+});
+
 for (const sdk of ['nede', 'fejl']) {
   test(`spillet virker, når portalen er ${sdk === 'nede' ? 'nede' : 'langsom eller svarer med fejl'}`, async () => {
     const t = await open('skabelon', { sdk });

@@ -89,8 +89,15 @@ spilleren. Derfor ligger der kun vores egne spil på domænet. Ingen tredjeparts
 
 Alle spil har samme top, så børnene kender den fra spil til spil. Den kommer fra `shared/stjaer-top.js` og `shared/stjaer-top.css`.
 
-- Øverst til venstre: tilbage-pilen til kortet (`/`). Den er altid synlig.
-- Øverst til højre: burgermenuen. I den ligger spilleren, Skift spiller eller Log ind, lyd til/fra og spillets egne indstillinger.
+- Øverst til venstre: tilbage-pilen. Den er altid synlig og går **ét skridt tilbage** (Martin 8/12-2026: børnene trykkede
+  på den i en bane for at komme til spillets menu og landede på kortet):
+  - Som udgangspunkt går den til kortet (`/`). Spil uden egen menu gør intet.
+  - Har spillet en menu (vælg bane, sværhedsgrad), kalder det `StjaerTop.tilbage(fn)`, når barnet går ind i en bane, og
+    `StjaerTop.tilbage(null)`, når spillets menu vises igen. Så går pilen til spillets menu inde i banen og til kortet fra menuen.
+    `fn` gemmer spillet, før menuen vises, så intet går tabt. Ingen "Er du sikker?"-boks.
+  - Kan kaldes før `start(...)` (toppen kan komme sent), og `start(top, { tilbage: fn })` virker også.
+- Øverst til højre: burgermenuen. I den ligger spilleren, Skift spiller eller Log ind, lyd til/fra, spillets egne indstillinger
+  og nederst altid "Til bykortet" (`/`), så man kan komme helt ud fra en bane.
 - Ingen andre knapper i toppen, og ingen egen hjem-, lyd-, spiller- eller log ind-knap andre steder i spillet.
 - Spillets egne indstillinger lægges i menuen som punkter (`punkter` i `start(...)` eller `StjaerTop.punkt({...})`): ikon + kort tekst.
   Et punkt med `taendt` er tænd/sluk og lader menuen stå åben; et punkt uden er en handling og lukker menuen.
